@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sell Produce (Farmers)</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body data-page="farmers">
+  <header class="site-header">
+    <a href="index.html" class="logo">👨‍🌾 <span data-i18n="brand">Farmer’s Market</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="produce.html" data-i18n="nav_buy">Buy Produce</a>
+      <a class="active" href="farmers.html" data-i18n="nav_sell">Sell (Farmers)</a>
+      <a href="tips.html" data-i18n="nav_tips">Agri Tips</a>
+      <a href="weather.html" data-i18n="nav_weather">Weather & Prices</a>
+      <a href="help.html" data-i18n="nav_help">Help</a>
+    </nav>
+  <div class="tools">
+      <button id="langToggle" class="btn">اردو</button>
+      <button id="themeToggle" class="btn">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1 data-i18n="farmer_title">Add New Listing</h1>
+      <form id="listingForm" class="grid-3">
+        <label>
+          <span data-i18n="label_title">Produce Name</span>
+          <input id="pTitle" class="input" required placeholder="Mango (Sindhri)">
+        </label>
+        <label>
+          <span data-i18n="label_category">Category</span>
+          <select id="pCat" class="input" required>
+            <option>Fruits</option>
+            <option>Vegetables</option>
+            <option>Grains</option>
+            <option>Oilseeds</option>
+            <option>Livestock</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="label_price">Price / kg (PKR)</span>
+          <input id="pPrice" type="number" min="0" class="input" required>
+        </label>
+        <label>
+          <span data-i18n="label_qty">Quantity (kg)</span>
+          <input id="pQty" type="number" min="1" class="input" required>
+        </label>
+        <label>
+          <span data-i18n="label_location">Location (City)</span>
+          <input id="pLoc" class="input" required placeholder="Karachi">
+        </label>
+        <label>
+          <span data-i18n="label_contact">Contact</span>
+          <input id="pContact" class="input" required placeholder="0300-xxxxxxx">
+        </label>
+        <label class="full">
+          <span data-i18n="label_desc">Description</span>
+          <textarea id="pDesc" class="input" rows="3" placeholder="Organic, freshly harvested..."></textarea>
+        </label>
+        <label class="full">
+          <span data-i18n="label_images">Photos</span>
+          <input id="pImg" type="file" accept="image/*" multiple>
+          <div id="imgPreview" class="thumbs"></div>
+        </label>
+        <div class="grid-3 full">
+          <label>
+            <span data-i18n="label_unit">Unit</span>
+            <select id="pUnit" class="input"><option>kg</option><option>ton</option></select>
+          </label>
+          <label>
+            <span data-i18n="label_minorder">Min Order</span>
+            <input id="pMin" type="number" class="input" min="1" value="1">
+          </label>
+          <label>
+            <span data-i18n="label_delivery">Delivery</span>
+            <select id="pDelivery" class="input"><option>Pickup</option><option>Delivery</option><option>Both</option></select>
+          </label>
+        </div>
+        <div class="grid-3 full">
+          <label>
+            <span data-i18n="label_lat">Latitude</span>
+            <input id="pLat" type="number" step="any" class="input" placeholder="24.8607">
+          </label>
+          <label>
+            <span data-i18n="label_lon">Longitude</span>
+            <input id="pLon" type="number" step="any" class="input" placeholder="67.0011">
+          </label>
+          <div class="actions" style="align-items:end"><button id="geoBtn" type="button" class="btn" data-i18n="btn_use_location">Use My Location</button></div>
+        </div>
+        <div class="actions full">
+          <button class="btn primary" type="submit" data-i18n="btn_add">Add Listing</button>
+          <button class="btn" id="resetForm" type="reset" data-i18n="btn_reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="mt">
+      <h2 data-i18n="manage_title">Your Listings</h2>
+      <div id="myListings" class="cards"></div>
+    </section>
+
+    <section class="panel mt">
+      <h2 data-i18n="calc_title">Price & Yield Calculator</h2>
+      <div class="grid-3">
+        <label><span data-i18n="calc_yield_area">Area (acre)</span><input id="cArea" type="number" class="input" value="1"></label>
+        <label><span data-i18n="calc_yield_rate">Yield (kg/acre)</span><input id="cYield" type="number" class="input" value="2500"></label>
+        <label><span data-i18n="calc_price">Price (PKR/kg)</span><input id="cPrice" type="number" class="input" value="100"></label>
+      </div>
+      <div class="actions"><button class="btn" id="calcBtn" data-i18n="btn_calculate">Calculate</button></div>
+      <p id="calcOut" class="muted"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="brand">Farmer’s Market</span></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/script.js"></script>
+</body>
+</html>

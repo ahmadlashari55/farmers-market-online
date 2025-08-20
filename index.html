@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farmer’s Market Online — Home</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body data-page="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <a href="index.html" class="logo">👨‍🌾 <span data-i18n="brand">Farmer’s Market</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-i18n="nav_home" class="active">Home</a>
+      <a href="produce.html" data-i18n="nav_buy">Buy Produce</a>
+      <a href="farmers.html" data-i18n="nav_sell">Sell (Farmers)</a>
+      <a href="tips.html" data-i18n="nav_tips">Agri Tips</a>
+      <a href="weather.html" data-i18n="nav_weather">Weather & Prices</a>
+      <a href="help.html" data-i18n="nav_help">Help</a>
+    </nav>
+    <div class="tools">
+      <button id="langToggle" class="btn" aria-label="Language">اردو</button>
+      <button id="themeToggle" class="btn" aria-label="Theme">🌓</button>
+      <button id="installBtn" class="btn" hidden>⬇️ Install App</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1 data-i18n="home_title">Direct from Farmers to Buyers</h1>
+      <p class="lead" data-i18n="home_sub">Cut out middlemen. Fair prices, fresh produce. For hotels, shops, and households.</p>
+      <div class="actions">
+        <a class="btn primary" href="produce.html" data-i18n="cta_buy">Browse Produce</a>
+        <a class="btn" href="farmers.html" data-i18n="cta_sell">Start Selling</a>
+      </div>
+    </section>
+
+    <section class="grid-3 mt">
+      <div class="card">
+        <h3 data-i18n="kpi_farmers">Registered Farmers</h3>
+        <p class="kpi" id="kpiFarmers">—</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="kpi_products">Active Listings</h3>
+        <p class="kpi" id="kpiListings">—</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="kpi_buyers">Buyer Requests</h3>
+        <p class="kpi" id="kpiRFQ">—</p>
+      </div>
+    </section>
+
+    <section class="mt">
+      <h2 data-i18n="feat_title">Featured Produce</h2>
+      <div id="featured" class="cards"></div>
+    </section>
+
+    <section class="panel mt">
+      <h2 data-i18n="how_title">How it works</h2>
+      <ol class="list">
+        <li data-i18n="how_1">Farmers add listings with price, quantity, and location.</li>
+        <li data-i18n="how_2">Buyers search, filter, compare, and request a quote.</li>
+        <li data-i18n="how_3">Chat/Contact to finalize delivery & payment offline.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="brand">Farmer’s Market</span> — <span data-i18n="rights">All rights reserved.</span></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/script.js"></script>
+</body>
+</html>

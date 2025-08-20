@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather & Prices</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body data-page="weather">
+  <header class="site-header">
+    <a href="index.html" class="logo">👨‍🌾 <span data-i18n="brand">Farmer’s Market</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="produce.html" data-i18n="nav_buy">Buy Produce</a>
+      <a href="farmers.html" data-i18n="nav_sell">Sell (Farmers)</a>
+      <a href="tips.html" data-i18n="nav_tips">Agri Tips</a>
+      <a class="active" href="weather.html" data-i18n="nav_weather">Weather & Prices</a>
+      <a href="help.html" data-i18n="nav_help">Help</a>
+    </nav>
+    <div class="tools">
+      <button id="langToggle" class="btn">اردو</button>
+      <button id="themeToggle" class="btn">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1 data-i18n="weather_title">Local Weather</h1>
+      <div class="grid-3">
+        <label><span data-i18n="label_city">City</span><input id="wCity" class="input" placeholder="Karachi"></label>
+        <label><span data-i18n="label_country">Country</span><input id="wCountry" class="input" placeholder="Pakistan"></label>
+        <div class="actions" style="align-items:end">
+          <button id="wByCity" class="btn primary" data-i18n="btn_get">Get</button>
+          <button id="wByGeo" class="btn" data-i18n="btn_use_location">Use My Location</button>
+        </div>
+      </div>
+      <div id="weatherBox" class="cards"></div>
+      <div id="alerts" class="panel mt"></div>
+    </section>
+
+    <section class="panel mt">
+      <h2 data-i18n="prices_title">Fertilizer & Market Prices</h2>
+      <table class="table" id="priceTable" aria-label="Fertilizer Prices">
+        <thead><tr><th data-i18n="th_item">Item</th><th data-i18n="th_unit">Unit</th><th data-i18n="th_price">Price (PKR)</th><th></th></tr></thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+      <div class="actions">
+        <button class="btn" id="addRow" data-i18n="btn_add_row">Add Row</button>
+        <button class="btn" id="savePrices" data-i18n="btn_save">Save</button>
+        <button class="btn" id="resetPrices" data-i18n="btn_reset">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="brand">Farmer’s Market</span></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/script.js"></script>
+</body>
+</html>

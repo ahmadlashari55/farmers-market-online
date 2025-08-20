@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help & Contact</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body data-page="help">
+  <header class="site-header">
+    <a href="index.html" class="logo">👨‍🌾 <span data-i18n="brand">Farmer’s Market</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="produce.html" data-i18n="nav_buy">Buy Produce</a>
+      <a href="farmers.html" data-i18n="nav_sell">Sell (Farmers)</a>
+      <a href="tips.html" data-i18n="nav_tips">Agri Tips</a>
+      <a href="weather.html" data-i18n="nav_weather">Weather & Prices</a>
+      <a class="active" href="help.html" data-i18n="nav_help">Help</a>
+    </nav>
+    <div class="tools">
+      <button id="langToggle" class="btn">اردو</button>
+      <button id="themeToggle" class="btn">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1 data-i18n="help_title">Frequently Asked Questions</h1>
+      <div id="faq" class="accordion"></div>
+    </section>
+
+    <section class="panel mt">
+      <h2 data-i18n="contact_title">Contact Us</h2>
+      <form id="contactForm" class="grid-2">
+        <label><span data-i18n="label_name">Name</span><input id="cName" class="input" required></label>
+        <label><span data-i18n="label_email">Email</span><input id="cEmail" class="input" type="email" required></label>
+        <label class="full"><span data-i18n="label_message">Message</span><textarea id="cMsg" class="input" rows="4" required></textarea></label>
+        <div class="actions full"><button class="btn primary" type="submit" data-i18n="btn_send">Send</button></div>
+      </form>
+      <p id="contactOut" class="muted"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="brand">Farmer’s Market</span></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/script.js"></script>
+</body>
+</html>

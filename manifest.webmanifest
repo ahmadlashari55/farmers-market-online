@@ -1,0 +1,9 @@
+{
+  "name": "Farmer’s Market Online",
+  "short_name": "FarmMarket",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f5132",
+  "theme_color": "#0f5132",
+  "icons": []
+}

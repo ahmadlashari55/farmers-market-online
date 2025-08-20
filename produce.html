@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buy Produce</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body data-page="produce">
+  <header class="site-header">
+    <a href="index.html" class="logo">👨‍🌾 <span data-i18n="brand">Farmer’s Market</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a class="active" href="produce.html" data-i18n="nav_buy">Buy Produce</a>
+      <a href="farmers.html" data-i18n="nav_sell">Sell (Farmers)</a>
+      <a href="tips.html" data-i18n="nav_tips">Agri Tips</a>
+      <a href="weather.html" data-i18n="nav_weather">Weather & Prices</a>
+      <a href="help.html" data-i18n="nav_help">Help</a>
+    </nav>
+    <div class="tools">
+      <input id="q" class="input" type="search" placeholder="Search (e.g., Mango)" data-i18n-placeholder="search_placeholder" />
+      <button id="langToggle" class="btn">اردو</button>
+      <button id="themeToggle" class="btn">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="grid-4">
+        <label><span data-i18n="label_category">Category</span>
+          <select id="filterCat" class="input"></select>
+        </label>
+        <label><span data-i18n="label_location">Location</span>
+          <select id="filterLoc" class="input"></select>
+        </label>
+        <label><span data-i18n="label_price">Max Price</span>
+          <input id="filterPrice" class="input" type="range" min="0" max="1000" step="10" />
+          <small id="priceOut" class="muted"></small>
+        </label>
+        <label><span data-i18n="label_sort">Sort</span>
+          <select id="sort" class="input">
+            <option value="priceAsc">Price ↑</option>
+            <option value="priceDesc">Price ↓</option>
+            <option value="newest">Newest</option>
+            <option value="rating">Top Rated</option>
+            <option value="distance">Nearest</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="resetFilters" class="btn" data-i18n="btn_reset">Reset</button>
+        <button id="exportCsv" class="btn" data-i18n="btn_export">Export CSV</button>
+        <label class="btn file"><input id="importJson" type="file" accept="application/json"> <span data-i18n="btn_import">Import JSON</span></label>
+      </div>
+    </section>
+
+    <div id="grid" class="cards"></div>
+
+    <div class="panel mt">
+      <h3 data-i18n="rfq_title">Request for Quote (RFQ)</h3>
+      <div id="rfqList" class="list"></div>
+      <div class="actions">
+        <button id="clearRfq" class="btn" data-i18n="btn_clear">Clear</button>
+        <button id="submitRfq" class="btn primary" data-i18n="btn_submit">Submit RFQ</button>
+      </div>
+      <p id="rfqMsg" class="muted"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="brand">Farmer’s Market</span></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/script.js"></script>
+</body>
+</html>
